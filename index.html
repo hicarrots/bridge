@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>브릿지 암송 18일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 조용하고 따뜻한 묵상 — 여백 많고 색은 적게
+   IDEA: 주머니에 넣고 다니는 암송 카드 한 장 + 다리 예화 그림
+   PICTURE: 절벽(사람)–틈(죄)–십자가 다리–절벽(하나님), 오늘 위치에 점
+   COLOUR and TYPE: 깊은 청록 / 하늘빛 / 산호 포인트, 말씀은 고운바탕, 나머지는 Plex Sans KR
+   LAYOUT: 상단 다리 그림 + 진행, 아래 한 장의 카드, 하단 이전/다음 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#0c191d);--card:light-dark(#ffffff,#13252b);--ink:light-dark(#14262b,#e8f0f1);
+--mute:light-dark(#5b6d72,#9db1b6);--line:light-dark(#e1e6e6,#24393f);
+--teal:light-dark(#0f4c5c,#7cc3cf);--sky:light-dark(#dcecf0,#1b3740);--coral:light-dark(#d9502b,#ff8a66);
+--rock:light-dark(#0f4c5c,#1e4954);--rock2:light-dark(#2f6d7c,#2b5f6c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,16px) 120px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{font:700 clamp(26px,5vw,36px)/1.1 "Gowun Batang",serif;margin:0;color:var(--teal);text-wrap:balance}
+.sub{color:var(--mute);font-size:14px;margin-top:6px}
+.today{font-size:14px;color:var(--mute);text-align:right}
+.today b{color:var(--coral)}
+.bridge{margin:18px 0 6px;background:var(--sky);border-radius:18px;overflow:hidden}
+.bridge svg{display:block;width:100%;height:auto}
+.secs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.secs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;color:var(--mute)}
+.secs button.on{background:var(--teal);border-color:var(--teal);color:var(--bg);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,36px);margin-top:14px;box-shadow:0 10px 30px -18px rgba(15,76,92,.35)}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.meta .sec{color:var(--teal);font-weight:500}
+h2{font:700 clamp(24px,4.4vw,32px)/1.2 "Gowun Batang",serif;margin:8px 0 6px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 18px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.modes button{border:1px solid var(--line);background:transparent;border-radius:10px;padding:8px 12px;font-size:14px;min-height:40px}
+.modes button.on{border-color:var(--coral);color:var(--coral);font-weight:500}
+.verse{border-left:3px solid var(--teal);padding:4px 0 4px 16px;margin:0 0 22px}
+.ref{font-weight:700;color:var(--teal);font-size:15px;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tag{display:inline-block;background:var(--coral);color:var(--bg);border-radius:6px;padding:1px 8px;margin-right:4px;font-size:13px}
+.ref small{font-weight:400;color:var(--mute);font-size:13px}
+.txt{font:400 clamp(18px,3.2vw,21px)/1.85 "Gowun Batang",serif;word-break:keep-all}
+.vn{font-size:12px;color:var(--mute);vertical-align:super;margin-right:2px;font-family:"IBM Plex Sans KR",sans-serif}
+.w{border-radius:4px;transition:background .2s}
+.hid{background:var(--sky);color:transparent;cursor:pointer;user-select:none}
+.hid:hover{outline:1px dashed var(--teal)}
+.refonly .txt{display:none}
+.peek{display:none;border:1px dashed var(--teal);background:transparent;border-radius:10px;padding:10px 14px;margin-top:6px;color:var(--teal);font-size:14px;min-height:44px}
+.refonly .peek{display:inline-block}
+h3{font-size:15px;margin:24px 0 8px;color:var(--teal)}
+ul{margin:0;padding-left:1.2em}li{margin:4px 0}
+.ask{background:var(--sky);border-radius:14px;padding:14px 16px;margin-top:8px}
+.ask p{margin:4px 0}.ask p::before{content:"Q. ";color:var(--coral);font-weight:700}
+.prayer{font:400 17px/1.9 "Gowun Batang",serif;background:var(--sky);border-radius:14px;padding:16px 18px;margin-top:8px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.done{margin-top:24px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:transparent;border-radius:12px;padding:12px 16px;min-height:48px;width:100%;font-weight:500}
+.done .box{width:22px;height:22px;border:2px solid var(--teal);border-radius:6px;display:grid;place-items:center;flex:none}
+.done.on{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.done.on .box{border-color:var(--bg)}.done.on .box::after{content:"✓";font-size:14px}
+nav.pager{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+nav.pager .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom))}
+nav.pager button{border:0;border-radius:12px;padding:12px 16px;min-height:48px;background:var(--teal);color:var(--bg);font-weight:500;flex:1}
+nav.pager button:disabled{opacity:.35;cursor:default}
+nav.pager select{flex:1.4;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:0 10px}
+.dots{display:flex;gap:4px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--teal)}.dots i.cur{outline:2px solid var(--coral);outline-offset:1px}
+.foot{font-size:12px;color:var(--mute);margin-top:28px;line-height:1.7}
+.start{border:0;background:none;color:var(--teal);text-decoration:underline;font-size:13px;padding:6px 0}
+.card{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}.w{transition:none}}
+@media(max-width:600px){.today{text-align:left}nav.pager button{padding:12px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>브릿지, 하루 한 주제</h1>
+      <div class="sub">복음 전도 다리 예화 · 18일 암송 (개역개정)</div>
+    </div>
+    <div class="today" id="today"></div>
+  </header>
+
+  <div class="bridge" aria-label="다리 예화 그림과 오늘의 위치">
+    <svg id="art" viewBox="0 0 720 200" role="img"></svg>
+  </div>
+  <div class="secs" id="secs"></div>
+
+  <article class="card" id="card"></article>
+  <div class="dots" id="dots" aria-label="암송 진행"></div>
+
+  <p class="foot">성경 본문: 개역개정판 ⓒ 대한성서공회. 구성은 네비게이토 「생명의 다리(The Bridge to Life)」의 흐름 — 하나님 · 사람의 문제 · 하나님의 해결 · 우리의 반응 — 을 바탕으로 정리했습니다.<br>
+  암송 표시는 이 기기의 브라우저에만 저장됩니다. <button class="start" id="reset">오늘을 1일차로 다시 시작</button></p>
+</div>
+
+<nav class="pager"><div class="in">
+  <button id="prev">‹ 이전</button>
+  <select id="jump" aria-label="주제로 이동"></select>
+  <button id="next">다음 ›</button>
+</div></nav>
+
+<script>
+{
+const S=[
+ {k:"prep",n:"들어가며"},{k:"god",n:"하나님"},{k:"sin",n:"사람과 죄"},{k:"wage",n:"죄의 결과"},
+ {k:"try",n:"사람의 노력"},{k:"jesus",n:"예수 그리스도"},{k:"recv",n:"영접"},{k:"new",n:"새 생명"}];
+
+const D=[
+{s:"prep",t:"전도에 앞서",lead:"내 말과 능력이 아니라, 나를 통해 일하시는 하나님을 의지합니다.",
+ v:[["고린도전서 1:21",[[21,"하나님의 지혜에 있어서는 이 세상이 자기 지혜로 하나님을 알지 못하므로 하나님께서 전도의 미련한 것으로 믿는 자들을 구원하시기를 기뻐하셨도다"]]]],
+ p:["세상의 지혜로는 미련해 보이는 복음 전파를 통해 믿는 사람을 구원하시는 것이 하나님의 기쁨입니다.","이런 '미련한 방법'에 내가 쓰임 받는 것이 하나님의 뜻입니다.","상대의 배경(교회 경험, 믿음의 정도)을 살피며 질문으로 대화를 엽니다."],
+ q:["하나님을 본 적이 있으세요?"]},
+{s:"god",t:"보이지 않는 하나님과 성경",lead:"보이지 않아도 존재와 영향을 알 수 있는 것들이 있습니다.",
+ v:[["요한복음 4:24",[[24,"하나님은 영이시니 예배하는 자가 영과 진리로 예배할지니라"]]],
+    ["디모데후서 3:16",[[16,"모든 성경은 하나님의 감동으로 된 것으로 교훈과 책망과 바르게 함과 의로 교육하기에 유익하니"]]]],
+ p:["공기, 사랑, 신뢰처럼 살아가는 데 꼭 필요하지만 보이지 않는 것이 있습니다.","하나님을 경험한 40여 명이 약 1,600년에 걸쳐 기록한 책이 성경입니다 — 구약 39권, 신약 27권, 총 66권.","아브라함·이삭·야곱의 하나님 경험이 전해 내려오다 모세 시대에 기록되기 시작했습니다.","저자는 달라도 하나님의 감동으로 기록되어 일관됩니다. 성경의 핵심을 뽑아낸 것이 복음입니다."],
+ q:["살아가는 데 꼭 필요하지만 눈에 보이지 않는 것에는 무엇이 있을까요?"]},
+{s:"god",t:"창조주 하나님, 그 형상대로",lead:"우주를 지으신 하나님이 나와 교제하시려고 나를 지으셨습니다.",
+ v:[["창세기 1:1",[[1,"태초에 하나님이 천지를 창조하시니라"]]],
+    ["창세기 1:27",[[27,"하나님이 자기 형상 곧 하나님의 형상대로 사람을 창조하시되 남자와 여자를 창조하시고"]]]],
+ p:["천지 = 우주. 태양계 천억 개가 모여 은하, 그 은하가 천억 개 모여 우주를 이룹니다. 그 안에서 나는 먼지보다 작습니다.","형상은 모양(shape)이 아니라 이미지(image) — 우리 안의 지·정·의, 곧 인격입니다. 인격이 있다는 것은 우리 안에 영이 있다는 증거입니다.","하나님은 사람과 교제하시려고 자기 형상대로 사람을 지으셨고, 사람은 그 교제 안에서 풍성한 삶을 누립니다."],
+ q:["이 넓은 우주에서 나는 얼마나 클까요?"]},
+{s:"god",t:"에덴과 첫 번째 약속",lead:"가장 좋은 곳을 먼저 만드시고, 사람과 약속을 맺으셨습니다.",
+ v:[["창세기 2:8-9",[[8,"여호와 하나님이 동방의 에덴에 동산을 창설하시고 그 지으신 사람을 거기 두시니라"],[9,"여호와 하나님이 그 땅에서 보기에 아름답고 먹기에 좋은 나무가 나게 하시니 동산 가운데에는 생명 나무와 선악을 알게 하는 나무도 있더라"]]],
+    ["창세기 2:17",[[17,"선악을 알게 하는 나무의 열매는 먹지 말라 네가 먹는 날에는 반드시 죽으리라 하시니라"]]]],
+ p:["에덴은 '기쁨, 낙원' — 영적으로도 물질적으로도 풍성한 곳입니다. 부모가 자녀에게 가장 좋은 환경을 주고 싶어 하듯 하나님은 에덴을 먼저 만드시고 사람을 두셨습니다.","선악과 약속은 하나님과 아담 사이의 첫 언약입니다. 지·정·의를 다해 교제하고 싶으셨기에 동등한 입장에서 맺으신 약속입니다.","지키기 어렵지 않은 약속이었지만, 아담은 선악과를 선택하며 약속을 깨뜨렸습니다."],
+ q:["이 약속은 지키기 어려운 것이었을까요?","아담은 이 약속에 어떻게 반응했을까요?"]},
+{s:"sin",t:"죄가 갈라놓았습니다",lead:"영의 교제가 끊어진 것, 그것이 죽음입니다.",
+ v:[["이사야 53:6",[[6,"우리는 다 양 같아서 그릇 행하여 각기 제 길로 갔거늘 여호와께서는 우리 모두의 죄악을 그에게 담당시키셨도다"]]],
+    ["이사야 59:2",[[2,"오직 너희 죄악이 너희와 너희 하나님 사이를 갈라놓았고 너희 죄가 그의 얼굴을 가리어서 너희에게서 듣지 않으시게 함이니라"]]]],
+ p:["아담이 생명나무를 택했다면 영원, 사랑, 생명, 기쁨 같은 하나님의 속성을 누렸을 것입니다.","약속을 깨뜨린 결과 영의 교제가 끊어졌고(영적 죽음), 사람은 각기 제 길로 가 버렸습니다.","죄가 하나님과 사람 사이를 갈라놓았습니다 — 다리 그림의 '틈'입니다."],
+ q:["하나님과 끊어진 사람은 어디로 가게 될까요?"]},
+{s:"sin",t:"모든 사람, 터진 웅덩이",lead:"죄는 생수의 근원을 버리고 스스로 웅덩이를 파는 것입니다.",
+ v:[["로마서 3:23",[[23,"모든 사람이 죄를 범하였으매 하나님의 영광에 이르지 못하더니"]]],
+    ["예레미야 2:13",[[13,"내 백성이 두 가지 악을 행하였나니 곧 그들이 생수의 근원되는 나를 버린 것과 스스로 웅덩이를 판 것인데 그것은 그 물을 가두지 못할 터진 웅덩이들이니라"]]]],
+ p:["죄는 아담만의 문제가 아닙니다. 죄를 짓지 않은 사람은 없습니다.","생수인 하나님을 떠난 사람은 영혼의 목마름을 채우려고(행복, 기쁨) 스스로 웅덩이를 팝니다. 잠깐 축여지다가 다시 목마릅니다.","가정, 성공, 일, 자녀… 누구에게나 터진 웅덩이가 있습니다. 내 경우를 먼저 나누면 대화가 열립니다."],
+ q:["선생님의 터진 웅덩이는 무엇일까요?","그것을 붙잡아 보니 어떠셨어요?"]},
+{s:"sin",t:"마음에서 나오는 죄",lead:"감기의 여러 증상처럼, 하나님을 떠난 죄는 여러 모습으로 드러납니다.",
+ v:[["마가복음 7:21-23",[[21,"속에서 곧 사람의 마음에서 나오는 것은 악한 생각 곧 음란과 도둑질과 살인과"],[22,"간음과 탐욕과 악독과 속임과 음탕과 질투와 비방과 교만과 우매함이니"],[23,"이 모든 악한 것이 다 속에서 나와서 사람을 더럽게 하느니라"]]],
+    ["마태복음 5:21-22",[[21,"옛 사람에게 말한 바 살인하지 말라 누구든지 살인하면 심판을 받게 되리라 하였다는 것을 너희가 들었으나"],[22,"나는 너희에게 이르노니 형제에게 노하는 자마다 심판을 받게 되고 형제를 대하여 라가라 하는 자는 공회에 잡혀가게 되고 미련한 놈이라 하는 자는 지옥 불에 들어가게 되리라"]]]],
+ p:["행동으로 짓는 죄뿐 아니라 마음으로 짓는 죄도 죄입니다. 성경은 미워하는 것을 살인이라 말합니다.","탐욕 = 자기 처지에 만족하지 못함, 질투 = 흘기는 눈, 교만 = 내가 남보다 낫다, 우매함 = 분노를 절제하지 못함.","법을 몰랐다고 면죄되지 않습니다 — 소화전 앞 주차 딱지 이야기처럼.","먼저 죄인임을 깨달아야 예수님이 필요함을 알게 됩니다. 항목을 하나씩 짚어 주세요."],
+ q:["이 중에 지은 죄가 있으신가요?"]},
+{s:"wage",t:"죄의 삯, 그리고 심판",lead:"죽음이 끝이 아니라는 것이 문제입니다.",
+ v:[["로마서 6:23",[[23,"죄의 삯은 사망이요 하나님의 은사는 그리스도 예수 우리 주 안에 있는 영생이니라"]]],
+    ["히브리서 9:27",[[27,"한번 죽는 것은 사람에게 정해진 것이요 그 후에는 심판이 있으리니"]]]],
+ p:["죄의 값은 사망입니다 — 육체의 죽음과 하나님과 끊어지는 영의 죽음.","죽지 않는 사람은 없습니다. 그리고 그 후에는 심판이 있습니다.","같은 구절 뒷부분에 소망이 있습니다: 하나님의 은사는 영생입니다."],
+ q:["죽지 않는 사람을 보신 적 있나요?"]},
+{s:"wage",t:"심판대 앞에서",lead:"모든 사람은 죽은 후 하나님의 보좌 앞에 섭니다.",
+ v:[["요한계시록 20:12, 15",[[12,"또 내가 보니 죽은 자들이 큰 자나 작은 자나 그 보좌 앞에 서 있는데 책들이 펴 있고 또 다른 책이 펴졌으니 곧 생명책이라 죽은 자들이 자기 행위를 따라 책들에 기록된 대로 심판을 받으니"],[15,"누구든지 생명책에 기록되지 못한 자는 불못에 던져지더라"]]],
+    ["요한계시록 21:8",[[8,"그러나 두려워하는 자들과 믿지 아니하는 자들과 흉악한 자들과 살인자들과 음행하는 자들과 점술가들과 우상 숭배자들과 거짓말하는 모든 자들은 불과 유황으로 타는 못에 던져지리니 이것이 둘째 사망이라"]]]],
+ p:["행위대로 기록된 책들과 생명책이 펼쳐집니다.","생명책에 이름이 없으면 둘째 사망, 곧 불못에 들어갑니다.","정리: (이름) = 죄인 → 결국 죽음 → 심판 → 지옥. 이것이 하나님 없는 사람의 길입니다."],
+ q:["나는 죄인이라고 인정하시나요?"]},
+{s:"try",t:"영원을 사모하는 마음",lead:"사람에게는 생명을 주신 분께 돌아가고 싶은 마음이 있습니다.",
+ v:[["전도서 3:11",[[11,"하나님이 모든 것을 지으시되 때를 따라 아름답게 하셨고 또 사람들에게는 영원을 사모하는 마음을 주셨느니라 그러나 하나님이 하시는 일의 시종을 사람으로 측량할 수 없게 하셨도다"]]]],
+ p:["사람에게는 영원을 사모하는 마음이 있어 원래 생명을 주신 분을 찾아가려 합니다.","그래서 죽음을 향해 걸어가면서도 '죽으면 하나님께 가겠지' 하고 스스로 속습니다.","또 천국을 사모하는 마음으로 나름대로 하나님께 가는 다리를 만들어 갑니다."],
+ q:["사람은 왜 영원을 바라고, 죽음 이후를 생각하게 될까요?"]},
+{s:"try",t:"사람의 노력으로 하나님께(천국에) 갈 수 있는 방법이 있을까요?",lead:"선행, 종교, 철학 — 사람이 놓으려는 세 가지 다리입니다.",
+ v:[["에베소서 2:8-9",[[8,"너희는 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니 이것은 너희에게서 난 것이 아니요 하나님의 선물이라"],[9,"행위에서 난 것이 아니니 이는 누구든지 자랑하지 못하게 함이라"]],"① 행위(선행)"],
+    ["사도행전 4:12",[[12,"다른 이로써는 구원을 받을 수 없나니 천하 사람 중에 구원을 받을 만한 다른 이름을 우리에게 주신 일이 없음이라 하였더라"]],"② 종교"],
+    ["골로새서 2:8",[[8,"누가 철학과 헛된 속임수로 너희를 사로잡을까 주의하라 이것은 사람의 전통과 세상의 초등학문을 따름이요 그리스도를 따름이 아니니라"]],"③ 철학"]],
+ p:["① 선행: 선함에는 절대 기준이 없습니다 — 사람마다, 시대마다, 나라마다 다르고 변하는 주관적인 것입니다. 선행으로는 구원에 이르지 못합니다.","② 종교: 종교의 창시자들은 스스로도 구원하지 못한 사람입니다 — 그들에게는 무덤이 있습니다.","③ 철학: 철학으로 인간과 인생을 깊이 파고드는 것과 구원은 별개입니다.","사람들은 착한 일을 많이 하면, 종교를 가지면, 철학을 하면 구원받을 수 있다고 생각해 노력합니다. 하지만 그 어떤 선행, 종교, 철학으로도 하나님께 이르지 못합니다."],
+ q:["사람의 노력으로 하나님께(천국에) 갈 수 있는 방법이 있을까요?","그렇다면 어떻게 영생을 얻고 하나님께 나아갈 수 있을까요?"]},
+{s:"jesus",t:"유일한 길은 바로 예수님",lead:"하나님은 성경을 통해 유일한 길을 분명히 밝혀 두셨습니다.",
+ v:[["요한복음 14:6",[[6,"예수께서 이르시되 내가 곧 길이요 진리요 생명이니 나로 말미암지 않고는 아버지께로 올 자가 없느니라"]]],
+    ["로마서 5:8",[[8,"우리가 아직 죄인 되었을 때에 그리스도께서 우리를 위하여 죽으심으로 하나님께서 우리에 대한 자기의 사랑을 확증하셨느니라"]]]],
+ p:["영생, 곧 하나님께 갈 수 있는 유일한 길은 예수님입니다.","죄의 값은 반드시 치러야 합니다. 예수님이 우리 대신 그 값을 치르셨습니다.","하나님과의 영적 단절까지 겪으신 죽으심 — 우리가 아직 죄인일 때 이루신 사랑의 확증입니다."],
+ q:["내가 죄인일 때 나를 위해 죽으셨다는 말이 어떻게 들리세요?"]},
+{s:"jesus",t:"대신 죽으시고, 다시 사셨습니다",lead:"부활은 기독교의 하이라이트입니다.",
+ v:[["베드로전서 3:18",[[18,"그리스도께서도 단번에 죄를 위하여 죽으사 의인으로서 불의한 자를 대신하셨으니 이는 우리를 하나님 앞으로 인도하려 하심이라 육체로는 죽임을 당하시고 영으로는 살리심을 받으셨으니"]]],
+    ["고린도전서 15:3-6",[[3,"내가 받은 것을 먼저 너희에게 전하였노니 이는 성경대로 그리스도께서 우리 죄를 위하여 죽으시고"],[4,"장사 지낸 바 되셨다가 성경대로 사흘 만에 다시 살아나사"],[5,"게바에게 보이시고 후에 열두 제자에게와"],[6,"그 후에 오백여 형제에게 일시에 보이셨나니 그 중에 지금까지 대다수는 살아 있고 어떤 사람은 잠들었으며"]]]],
+ p:["의인이 불의한 자를 대신하신 목적: 우리를 하나님 앞으로 인도하시려고.","부활을 목격한 사람이 500여 명입니다.","제자들은 부활을 직접 보았기에 죽음을 각오하고 증거할 수 있었습니다.","여기까지는 사실(Fact)입니다. 믿든 믿지 않든 사실은 바뀌지 않습니다."],
+ q:["부활을 직접 본 제자들이 목숨을 걸고 전한 이유는 무엇일까요?"]},
+{s:"jesus",t:"듣고 믿으면",lead:"다리의 절반을 건넜습니다. 이제 믿음의 선택이 남았습니다.",
+ v:[["요한복음 5:24",[[24,"내가 진실로 진실로 너희에게 이르노니 내 말을 듣고 또 나 보내신 이를 믿는 자는 영생을 얻었고 심판에 이르지 아니하나니 사망에서 생명으로 옮겼느니라"]]]],
+ p:["복음을 듣고 믿으면: ① 영생을 얻었고 ② 심판에 이르지 않고 ③ 사망에서 생명으로 옮겼습니다.","여기까지 들으신 것, 참 잘하셨습니다. 이제 능동적으로 믿기로 선택하시면 구원을 얻습니다."],
+ q:["우리를 하나님께로 인도하는 다리가 되신 예수님을 믿으시겠습니까?"]},
+{s:"recv",t:"믿는 것이란 무엇일까요?",lead:"예수님은 문 밖에서 두드리시고, 내가 열기를 기다리십니다.",
+ v:[["요한복음 1:12",[[12,"영접하는 자 곧 그 이름을 믿는 자들에게는 하나님의 자녀가 되는 권세를 주셨으니"]]],
+    ["요한계시록 3:20",[[20,"볼지어다 내가 문 밖에 서서 두드리노니 누구든지 내 음성을 듣고 문을 열면 내가 그에게로 들어가 그와 더불어 먹고 그는 나와 더불어 먹으리라"]]]],
+ p:["믿는 것 = 영접하는 것, 그리고 하나님의 자녀가 되는 권세를 받습니다.","예수님이 문 밖에 서 계신 그림의 문에는 바깥 손잡이가 없습니다 — 안에서 열어야 합니다.","함께 먹는다는 것은 아주 친밀한 관계라는 뜻입니다.","예수님은 온유하셔서 좋은 것을 주시면서도 강제로 문을 열지 않으십니다."],
+ q:["영접이란 무엇일까요?"]},
+{s:"recv",t:"예수님을 주(Lord)로",lead:"손님이 아니라 주인으로 모시는 것이 영접입니다.",
+ v:[["로마서 10:9-10",[[9,"네가 만일 네 입으로 예수를 주로 시인하며 또 하나님께서 그를 죽은 자 가운데서 살리신 것을 네 마음에 믿으면 구원을 얻으리니"],[10,"사람이 마음으로 믿어 의에 이르고 입으로 시인하여 구원에 이르느니라"]]]],
+ p:["로마 시대에 '주(Lord)'는 황제만의 호칭이었습니다. 예수를 주로 시인하는 것은 목숨을 건 고백이었습니다.","예수님이 주인이면 나는 종입니다. 전에는 죄가 주인이었고, 그래서 다짐해도 죄에서 벗어날 수 없었습니다.","이제 예수님이 '온유하게 말해 봐, 용서해 봐' 하실 때 '예' 하고 순종하는 것이 믿음입니다.","예수님의 명령은 빼앗으려는 것이 아니라 우리의 기쁨과 풍성함을 위한 것입니다."],
+ q:["이 주권(Lordship)을 예수님께 드리고 영접하시겠어요?"],
+ pr:"사랑의 하나님, 저는 그동안 죄의 종, 죄인으로 살았음을 고백합니다. 예수님께서 저의 죄를 대신 지고 십자가에 못 박혀 죽으시고 부활하신 사실을 믿고 감사드립니다. 이제 이 큰 은혜를 주신 예수님을 저의 주님으로 영접합니다. 제 마음에 들어오셔서 저를 구원하여 주시고 저를 다스려 주십시오. 예수님의 이름으로 기도합니다. 아멘."},
+{s:"new",t:"그리스도와 함께 사는 새 생명",lead:"갓 태어난 아기에게는 젖이 필요합니다.",
+ v:[["갈라디아서 2:20",[[20,"내가 그리스도와 함께 십자가에 못 박혔나니 그런즉 이제는 내가 사는 것이 아니요 오직 내 안에 그리스도께서 사시는 것이라 이제 내가 육체 가운데 사는 것은 나를 사랑하사 나를 위하여 자기 자신을 버리신 하나님의 아들을 믿는 믿음 안에서 사는 것이라"]]],
+    ["베드로전서 2:2",[[2,"갓난 아기들 같이 순전하고 신령한 젖을 사모하라 이는 그로 말미암아 너희로 구원에 이르도록 자라게 하려 함이라"]]]],
+ p:["옛사람인 나와 나의 모든 죄는 예수님과 함께 십자가에서 죽었습니다. 이제 부활하신 예수님을 모시고 삽니다.","젖 = 말씀. 영의 양식인 말씀을 먹어야 삽니다.","주 1회, 1시간 정도 함께 성경 공부를 하자고 제안하세요. 영접 후 그냥 두는 실수를 하지 않도록 — 말씀, 기도, 삶으로 곁에서 돕습니다."],
+ q:["예수님을 영접하셨다면, 지금 예수님은 어디에 계십니까?"]},
+{s:"new",t:"구원의 확신",lead:"'정말 거듭난 게 맞나' 의심될 때 붙들 말씀입니다.",
+ v:[["요한일서 5:11-12",[[11,"또 증거는 이것이니 하나님이 우리에게 영생을 주신 것과 이 생명이 그의 아들 안에 있는 그것이니라"],[12,"아들이 있는 자에게는 생명이 있고 하나님의 아들이 없는 자에게는 생명이 없느니라"]]]],
+ p:["영생은 아들 안에 있습니다. 아들을 모신 사람에게는 생명이 있습니다.","구원의 확신은 감정이 아니라 하나님의 약속(말씀)에 근거합니다.","새신자에게 이 말씀을 암송하도록 권하세요."],
+ q:["예수님을 모셨다면, 지금 나에게 생명이 있나요?"]}
+];
+
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem("bridge:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("bridge:"+k,JSON.stringify(v))}catch(e){}}};
+let done=store.get("done",{}), mode=store.get("mode","full"), seed=0;
+let start=store.get("start",null);
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+if(!start){start=today0();store.set("start",start)}
+const todayIdx=()=>Math.min(D.length-1,Math.max(0,Math.round((today0()-start)/864e5)));
+let i;
+const fromHash=()=>{const m=/^#day-(\d+)$/.exec(location.hash);return m?Math.min(D.length,Math.max(1,+m[1]))-1:null};
+i=fromHash();if(i==null)i=todayIdx();
+
+function art(){
+  const W=720,H=200,p=(i)/(D.length-1),x=150+p*420;
+  const secIdx=S.findIndex(s=>s.k===D[i].s);
+  $("art").innerHTML=`
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--rock2)"/><stop offset="1" stop-color="var(--rock)"/></linearGradient></defs>
+  <path d="M0 92 H170 L182 200 H0Z" fill="url(#g)"/><path d="M0 92 H170" stroke="var(--bg)" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M720 92 H550 L538 200 H720Z" fill="url(#g)"/><path d="M550 92 H720" stroke="var(--bg)" stroke-opacity=".5" stroke-width="2"/>
+  <text x="18" y="80" font-size="17" font-weight="700" fill="var(--teal)" font-family="IBM Plex Sans KR">사람</text>
+  <text x="702" y="80" font-size="17" font-weight="700" fill="var(--teal)" text-anchor="end" font-family="IBM Plex Sans KR">하나님</text>
+  <text x="360" y="186" font-size="14" fill="var(--mute)" text-anchor="middle" font-family="IBM Plex Sans KR">죄 · 사망 · 심판</text>
+  <rect x="150" y="88" width="420" height="10" rx="3" fill="var(--teal)" opacity="${secIdx>=5?1:.18}"/>
+  <rect x="352" y="22" width="16" height="140" rx="3" fill="var(--teal)" opacity="${secIdx>=5?1:.3}"/>
+  <rect x="318" y="50" width="84" height="15" rx="3" fill="var(--teal)" opacity="${secIdx>=5?1:.3}"/>
+  <line x1="150" y1="104" x2="${x}" y2="104" stroke="var(--coral)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="${x}" cy="104" r="9" fill="var(--coral)" stroke="var(--bg)" stroke-width="3"/>
+  <text x="${Math.min(640,Math.max(80,x))}" y="134" font-size="14" font-weight="700" fill="var(--coral)" text-anchor="middle" font-family="IBM Plex Sans KR">${i+1}일차</text>`;
+}
+
+function words(t,vi,n){
+  return t.split(" ").map((w,k)=>{
+    let cls="w",txt=w;
+    if(mode==="first"){txt=w[0]+"·".repeat(Math.max(0,[...w].length-1))}
+    else if(mode==="blank"){const r=Math.sin((vi+1)*97+(n+1)*31+k*13+seed)*1e4;if(r-Math.floor(r)<.45)cls+=" hid"}
+    else if(mode==="test"){cls+=" hid"}
+    return `<span class="${cls}" data-w="${w.replace(/"/g,"&quot;")}">${txt}</span>`}).join(" ");
+}
+
+function render(){
+  const d=D[i],sec=S.find(s=>s.k===d.s);
+  $("card").innerHTML=`
+   <div class="meta"><span class="sec">${sec.n}</span><span>${i+1} / ${D.length}일차</span></div>
+   <h2>${d.t}</h2><p class="lead">${d.lead}</p>
+   <div class="modes" role="group" aria-label="암송 모드">
+    ${[["full","전체 보기"],["first","첫 글자"],["blank","빈칸"],["test","전부 가리기"],["ref","장절만"]].map(([k,n])=>`<button data-m="${k}" class="${mode===k?"on":""}">${n}</button>`).join("")}
+   </div>
+   ${d.v.map(([ref,ls,tag],vi)=>`<div class="verse ${mode==="ref"?"refonly":""}">
+     <div class="ref"><span>${tag?`<span class="tag">${tag}</span> `:""}${ref}</span><small>개역개정</small></div>
+     <div class="txt">${ls.map(([n,t])=>(ls.length>1?`<span class="vn">${n}</span>`:"")+words(t,vi,n)).join(" ")}</div>
+     <button class="peek">말씀 확인하기</button></div>`).join("")}
+   <h3>전할 때 핵심</h3><ul>${d.p.map(x=>`<li>${x}</li>`).join("")}</ul>
+   <h3>대화 질문</h3><div class="ask">${d.q.map(x=>`<p>${x}</p>`).join("")}</div>
+   ${d.pr?`<h3>영접 기도 (따라 하는 기도)</h3><div class="prayer">${d.pr}</div>`:""}
+   ${mode==="blank"?`<p class="note">회색 칸을 누르면 단어가 보입니다. 빈칸 모드를 다시 누르면 다른 단어가 가려집니다.</p>`:""}
+   <button class="done ${done[i]?"on":""}" id="done"><span class="box"></span>${done[i]?"오늘 말씀을 외웠어요":"다 외웠으면 눌러 표시하기"}</button>`;
+  $("prev").disabled=i===0;$("next").disabled=i===D.length-1;
+  $("jump").value=i;
+  [...$("secs").children].forEach(b=>b.classList.toggle("on",b.dataset.s===d.s));
+  const on=$("secs").querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"nearest"});
+  $("dots").innerHTML=D.map((_,k)=>`<i class="${done[k]?"ok":""} ${k===i?"cur":""}" title="${k+1}일차"></i>`).join("");
+  const n=Object.values(done).filter(Boolean).length,t=todayIdx();
+  $("today").innerHTML=`오늘은 <b>${t+1}일차</b> · 암송 ${n}/${D.length}`;
+  art();
+  if(location.hash!=="#day-"+(i+1))history.replaceState(null,"","#day-"+(i+1));
+}
+
+function go(k){if(k<0||k>=D.length)return;i=k;render();window.scrollTo({top:0,behavior:"smooth"})}
+
+$("secs").innerHTML=S.map(s=>`<button data-s="${s.k}">${s.n}</button>`).join("");
+$("jump").innerHTML=D.map((d,k)=>`<option value="${k}">${k+1}. ${d.t}</option>`).join("");
+$("secs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(D.findIndex(d=>d.s===b.dataset.s))});
+$("jump").addEventListener("change",e=>go(+e.target.value));
+$("prev").addEventListener("click",()=>go(i-1));
+$("next").addEventListener("click",()=>go(i+1));
+$("card").addEventListener("click",e=>{
+  const m=e.target.closest("[data-m]");
+  if(m){if(m.dataset.m==="blank"&&mode==="blank")seed++;mode=m.dataset.m;store.set("mode",mode);render();return}
+  const w=e.target.closest(".hid");if(w){w.classList.remove("hid");return}
+  const pk=e.target.closest(".peek");if(pk){pk.parentElement.classList.remove("refonly");pk.remove();return}
+  if(e.target.closest("#done")){done[i]=!done[i];store.set("done",done);render()}
+});
+$("reset").addEventListener("click",()=>{start=today0();store.set("start",start);go(0)});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;if(e.key==="ArrowLeft")go(i-1);if(e.key==="ArrowRight")go(i+1)});
+let sx=null,sy=0;
+$("card").addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$("card").addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(i+(dx<0?1:-1));sx=null},{passive:true});
+window.addEventListener("hashchange",()=>{const h=fromHash();if(h!=null&&h!==i){i=h;render()}});
+render();
+}
+</script>
+</body>
+</html>
